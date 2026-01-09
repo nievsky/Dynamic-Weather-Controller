@@ -20,6 +20,7 @@ public class LightningStrikeCommand : IWeatherCommand
             // Start a simple sequence (using a static helper or the manager)
             // We use class that inherit from MonoBehaviour to run Coroutine (to avoid complexity here)
             // We can also add here sound effects or particle effects for lightning to be executed at once
+            //
             WeatherManager.Instance.StartCoroutine(FlashSequence());
         }
     }
