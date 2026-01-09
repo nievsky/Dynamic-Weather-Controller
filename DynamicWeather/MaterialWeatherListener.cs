@@ -3,14 +3,7 @@ using System.Collections.Generic;
 
 public class MaterialWeatherListener : MonoBehaviour
 {
-    [Header("Target Materials")]
-    [Tooltip("Add materials here that should react to rain.")]
-    public List<Material> affectedMaterials = new List<Material>();
-
-    [Header("Roughness Settings")]
-    [Range(0, 1)] public float dryRoughness = 0.8f;
-    [Range(0, 1)] public float wetRoughness = 0.2f; // Lower is shinier/wetter
-
+    private WeatherManager weatherManager;
     private void OnEnable()
     {
         // Subscribe to the Mediator (WeatherManager)
@@ -26,6 +19,11 @@ public class MaterialWeatherListener : MonoBehaviour
     private void HandleWeatherChange(IWeatherState newState)
     {
         // Determine the target roughness based on the state type
+        float wetRoughness = WeatherManager.Instance.wetRoughness;  
+        float dryRoughness = WeatherManager.Instance.dryRoughness;
+        List<Material> affectedMaterials = WeatherManager.Instance.affectedMaterials;
+        
+        // Update roughness during runtime by checking the state type and event
         float targetRoughness = (newState is RainWeatherState) ? wetRoughness : dryRoughness;
 
         // Apply to all materials in our list
@@ -33,7 +31,7 @@ public class MaterialWeatherListener : MonoBehaviour
         {
             if (mat != null)
             {
-                mat.SetFloat("_Smoothness", 1.0f - targetRoughness); 
+                mat.SetFloat("_Smoothness", targetRoughness); 
             }
         }
         

@@ -41,18 +41,7 @@ public class WeatherManagerEditor : Editor
         // 3. Create Button for a Command
         if (GUILayout.Button("Trigger Lightning Strike"))
         {
-            // Find a light in the scene to affect (just for testing)
-            Light mainLight = FindObjectOfType<Light>();
-            if (mainLight != null)
-            {
-                // Create and execute the command instantly
-                IWeatherCommand lightning = new LightningStrikeCommand(mainLight, 5.0f);
-                lightning.Execute();
-            }
-            else
-            {
-                Debug.LogWarning("No Directional Light found for lightning command!");
-            }
+                WeatherManager.Instance.ExecuteLightning();
         }
         
         // Helpful info box

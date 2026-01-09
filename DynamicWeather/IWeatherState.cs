@@ -17,7 +17,10 @@ public class ClearWeatherState : IWeatherState
     public void EnterState(WeatherManager manager)
     {
         RenderSettings.fog = false;
+        IWeatherCommand postProcessing = new TogglePostProcessingCommand(manager, false);
+        postProcessing.Execute();
         Debug.Log("Transitioned to Clear Weather");
+        
     }
 
     public void UpdateState(WeatherManager manager) { }
@@ -35,6 +38,8 @@ public class RainWeatherState : IWeatherState
         RenderSettings.fog = true;
         RenderSettings.fogColor = new Color(0.8f, 0.8f, 0.8f);
         manager.ToggleParticleSystem("Rain", true);
+        IWeatherCommand postProcessing = new TogglePostProcessingCommand(manager, true);
+        postProcessing.Execute();
     }
 
     public void UpdateState(WeatherManager manager)
